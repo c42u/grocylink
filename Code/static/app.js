@@ -64,7 +64,7 @@ function loadPageData(page) {
     else if (page === 'log') loadLog();
     else if (page === 'caldav') loadCaldav();
     else if (page === 'bring') loadBring();
-    else if (page === 'help') { /* static content, handled by CSS lang-de/lang-en */ }
+    else if (page === 'help') { /* static content, handled by CSS */ }
     else if (page === 'settings') { loadSettings(); loadApiKeys(); }
 }
 
@@ -875,7 +875,7 @@ async function caldavSyncNow() {
     if (data.ok) {
         let msg = data.message;
         if (data.stats) {
-            msg += ` (Tasks: ${data.stats.tasks_synced}, Chores: ${data.stats.chores_synced}, CalDAV→Grocy: ${data.stats.caldav_to_grocy})`;
+            msg += ` (${t('cal.tasks_synced')}: ${data.stats.tasks_synced}, ${t('cal.chores_synced')}: ${data.stats.chores_synced}, CalDAV→Grocy: ${data.stats.caldav_to_grocy})`;
         }
         toast(msg, 'success');
         loadCaldav();
@@ -1248,10 +1248,14 @@ async function bringSaveAll() {
     bringLoadListItems();
 }
 
+function priceLocale() {
+    return { de: 'de-DE', en: 'en-US', sv: 'sv-SE' }[currentLang] || 'de-DE';
+}
+
 function formatPriceNumber(p) {
     const n = parseFloat(p);
     if (isNaN(n)) return '';
-    return n.toLocaleString(currentLang === 'en' ? 'en-US' : 'de-DE',
+    return n.toLocaleString(priceLocale(),
         { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
@@ -1260,7 +1264,7 @@ function bringCurrencySymbol(code) {
     // Symbol via Intl.NumberFormat in der aktuellen UI-Sprache
     try {
         const parts = new Intl.NumberFormat(
-            currentLang === 'en' ? 'en-US' : 'de-DE',
+            priceLocale(),
             { style: 'currency', currency: code, minimumFractionDigits: 0 }
         ).formatToParts(0);
         const sym = parts.find(p => p.type === 'currency');

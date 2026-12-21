@@ -20,14 +20,17 @@ import sprache
 
 # ── Die Tabelle selbst ────────────────────────────────────────────────
 
-def test_beide_sprachen_kennen_dieselben_schluessel():
+def test_alle_sprachen_kennen_dieselben_schluessel():
     """Ein Schluessel, der nur auf Deutsch existiert, faellt sonst nie auf."""
-    assert set(sprache.TEXTE['de']) == set(sprache.TEXTE['en'])
+    assert {'de', 'en', 'sv'} <= sprache.TEXTE.keys()
+    for lang, texte in sprache.TEXTE.items():
+        assert texte.keys() == sprache.TEXTE['de'].keys(), lang
 
 
 def test_uebersetzt_nach_sprache():
     assert sprache.t('msg.check_done', lang='de') == 'Check durchgeführt!'
     assert sprache.t('msg.check_done', lang='en') == 'Check completed!'
+    assert sprache.t('msg.check_done', lang='sv') == 'Kontrollen är klar.'
 
 
 def test_platzhalter_werden_gefuellt():
@@ -129,5 +132,8 @@ def test_eintrag_ohne_schluessel_bleibt_wie_er_ist(datenbank):
 def test_sprache_kommt_aus_den_einstellungen(datenbank):
     datenbank.save_settings({'language': 'en'})
     assert sprache.sprache_lesen() == 'en'
+    datenbank.save_settings({'language': 'sv'})
+    assert sprache.sprache_lesen() == 'sv'
+    assert sprache.t('title', count=2) == 'Varning från Grocy – produkter att kontrollera: 2'
     datenbank.save_settings({'language': 'de'})
     assert sprache.sprache_lesen() == 'de'
