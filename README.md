@@ -28,7 +28,7 @@ Self-hosted, offline-capable and fully under your control.
 - **Full notification log** with filtering and sorting
 - **Encrypted storage** of all passwords and API keys (Fernet/AES)
 - **Dark/Light mode** (automatic + manual toggle)
-- **Multilingual**: German and English
+- **Multilingual**: German, English and Swedish
 - **Non-root container** with minimal privileges
 
 ---
@@ -278,7 +278,7 @@ Self-hosted, offline-fähig und vollständig unter deiner Kontrolle.
 - **Vollständiges Benachrichtigungsprotokoll** mit Filter und Sortierung
 - **Verschlüsselte Speicherung** aller Passwörter und API-Keys (Fernet/AES)
 - **Dark/Light Mode** (automatisch + manueller Toggle)
-- **Mehrsprachig**: Deutsch und Englisch
+- **Mehrsprachig**: Deutsch, Englisch und Schwedisch
 - **Non-Root Container** mit minimalen Berechtigungen
 
 ---

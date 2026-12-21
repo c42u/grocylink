@@ -205,6 +205,7 @@ body {
 /* Content */
 .content {
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -858,8 +859,9 @@ code.help-code {
 }
 
 /* Language visibility */
-[data-lang="de"] .lang-en { display: none; }
-[data-lang="en"] .lang-de { display: none; }
+[data-lang="de"] :is(.lang-en, .lang-sv),
+[data-lang="en"] :is(.lang-de, .lang-sv),
+[data-lang="sv"] :is(.lang-de, .lang-en) { display: none; }
 
 /* Upload-Zone */
 .upload-zone {

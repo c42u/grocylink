@@ -126,6 +126,53 @@ TEXTE = {
                                         'failed, {skipped} skipped without '
                                         'assignment'),
     },
+    'sv': {
+        'expiry_date': 'Bäst före-datum',
+        'use_by_date': 'Sista förbrukningsdag',
+        'expired_since': 'Bäst före-datumet har passerat',
+        'use_by_since': 'Sista förbrukningsdagen har passerat',
+        'missing_amount': 'Mängd som saknas',
+        'unknown': 'Okänd',
+        'product_nr': 'Produkt',
+        'type_expiring': 'Går snart ut',
+        'type_expired': 'Datumet har passerat',
+        'type_missing': 'Under miniminivån',
+        'title': 'Varning från Grocy – produkter att kontrollera: {count}',
+
+        'msg.check_done': 'Kontrollen är klar.',
+        'msg.test_sent': 'Testmeddelandet har skickats.',
+        'msg.sync_done': 'Synkroniseringen är klar.',
+        'msg.channel_missing': 'Kanalen hittades inte.',
+        'msg.grocy_missing': 'Anslutningen till Grocy har inte ställts in.',
+        'msg.receipt_missing': 'Kvittot hittades inte.',
+        'msg.no_file': 'Ingen fil har laddats upp.',
+        'msg.pdf_only': 'Du kan bara ladda upp PDF-filer.',
+        'msg.need_list_uuid': 'Ange list_uuid.',
+        'msg.need_item': 'Ange list_uuid och item_uuid.',
+        'msg.need_name': 'Ange name.',
+        'msg.need_product': 'Ange product_id.',
+        'msg.need_product_amount': 'Ange product_id och amount.',
+
+        'notify.test_title': 'Grocylink – test',
+        'notify.test_body': 'Det här är ett testmeddelande från Grocylink.',
+
+        'log.test_sent': 'Testmeddelandet har skickats.',
+        'log.bring_sync': ('Synkroniseringen är klar. Nya: {added}, '
+                           'uppdaterade: {updated}, borttagna: {removed}, '
+                           'fel: {errors}.'),
+        'log.bring_sync_job': ('Synkroniseringen med Bring! är klar. '
+                               'Nya: {added}, uppdaterade: {updated}, '
+                               'oförändrade: {skipped}, borttagna: {removed}, '
+                               'fel: {errors}.'),
+        'log.bring_manual': 'Manuellt tillägg: {name}',
+        'log.bring_manual_spec': 'Manuellt tillägg: {name} ({spec})',
+        'log.receipt_error': '{receipt}: {error}',
+        'log.receipt_summary': ('{receipt} – registrerade: {added}, '
+                                'misslyckade: {failed}.'),
+        'log.receipt_summary_skipped': ('{receipt} – registrerade: {added}, '
+                                        'misslyckade: {failed}, överhoppade '
+                                        'på grund av saknad koppling: {skipped}.'),
+    },
 }
 
 

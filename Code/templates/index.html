@@ -365,7 +365,7 @@
                     </p>
                     <div class="form-group">
                         <label data-i18n="bring.email">Bring!-E-Mail</label>
-                        <input type="email" id="bringEmail" placeholder="dein@account.de">
+                        <input type="email" id="bringEmail" data-i18n="bring.email_ph" data-i18n-attr="placeholder" placeholder="dein@account.de">
                     </div>
                     <div class="form-group">
                         <label data-i18n="bring.password">Bring!-Passwort</label>
@@ -566,6 +566,7 @@
                             <select id="langSelect" onchange="setLanguage(this.value)">
                                 <option value="de">Deutsch</option>
                                 <option value="en">English</option>
+                                <option value="sv">Svenska</option>
                             </select>
                         </div>
                     </div>
@@ -657,10 +658,13 @@
                     <div class="card">
                         <h3 class="lang-de">Haftungsausschluss</h3>
                         <h3 class="lang-en">Disclaimer</h3>
+                        <h3 class="lang-sv">Ansvarsfriskrivning</h3>
                         <p class="lang-de" style="color:var(--text-secondary);font-size:0.92em;line-height:1.6">Grocylink wurde unter Einsatz von kuenstlicher Intelligenz (KI) entwickelt. Die Software wird &quot;wie besehen&quot; (&quot;as is&quot;) ohne jegliche Gewaehrleistung bereitgestellt. Die Nutzung erfolgt ausschliesslich auf eigene Gefahr und Verantwortung des Anwenders.</p>
                         <p class="lang-de" style="color:var(--text-secondary);font-size:0.92em;line-height:1.6">Der Entwickler uebernimmt keinerlei Haftung fuer Schaeden, Datenverluste, Fehlfunktionen oder sonstige Nachteile, die direkt oder indirekt durch die Nutzung dieser Software entstehen. Jegliche Haftungsansprueche sind ausgeschlossen, soweit gesetzlich zulaessig.</p>
                         <p class="lang-en" style="color:var(--text-secondary);font-size:0.92em;line-height:1.6">Grocylink was developed with the assistance of artificial intelligence (AI). The software is provided &quot;as is&quot; without any warranty of any kind. Use of this software is entirely at your own risk and responsibility.</p>
                         <p class="lang-en" style="color:var(--text-secondary);font-size:0.92em;line-height:1.6">The developer assumes no liability for any damages, data loss, malfunctions, or other disadvantages arising directly or indirectly from the use of this software. All liability claims are excluded to the fullest extent permitted by law.</p>
+                        <p class="lang-sv" style="color:var(--text-secondary);font-size:0.92em;line-height:1.6">Grocylink har utvecklats med hjälp av artificiell intelligens (AI). Programvaran tillhandahålls i befintligt skick utan några garantier. Du använder programvaran helt på egen risk och under eget ansvar.</p>
+                        <p class="lang-sv" style="color:var(--text-secondary);font-size:0.92em;line-height:1.6">Utvecklaren ansvarar inte för skador, dataförluster, funktionsfel eller andra nackdelar som direkt eller indirekt uppstår genom användningen av programvaran. Ansvaret är uteslutet i den utsträckning som lagen medger.</p>
                     </div>
                     <button type="submit" class="btn btn-primary" data-i18n="set.save">Einstellungen speichern</button>
                 </form>
@@ -676,7 +680,7 @@
 
                     <div id="newKeyBox" style="display:none" class="alert alert-success">
                         <p><strong data-i18n="keys.new">Neuer Schlüssel</strong> –
-                            jetzt in die App übertragen, er wird
+                            <span data-i18n="keys.transfer">jetzt in die App übertragen, er wird</span>
                             <strong data-i18n="keys.once">nicht wieder angezeigt</strong>:</p>
                         <code id="newKeyValue" style="display:block;padding:.4rem;
                               word-break:break-all;user-select:all"></code>
@@ -717,6 +721,16 @@
                             <h3>Disclaimer</h3>
                             <p>Grocylink was developed with the assistance of artificial intelligence (AI). The software is provided &quot;as is&quot; without any warranty of any kind. Use of this software is entirely at your own risk and responsibility.</p>
                             <p>The developer assumes no liability for any damages, data loss, malfunctions, or other disadvantages arising directly or indirectly from the use of this software. All liability claims are excluded to the fullest extent permitted by law.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lang-sv">
+                    <div class="help-section">
+                        <div class="help-card">
+                            <h3>Ansvarsfriskrivning</h3>
+                            <p>Grocylink har utvecklats med hjälp av artificiell intelligens (AI). Programvaran tillhandahålls i befintligt skick utan några garantier. Du använder programvaran helt på egen risk och under eget ansvar.</p>
+                            <p>Utvecklaren ansvarar inte för skador, dataförluster, funktionsfel eller andra nackdelar som direkt eller indirekt uppstår genom användningen av programvaran. Ansvaret är uteslutet i den utsträckning som lagen medger.</p>
                         </div>
                     </div>
                 </div>
@@ -1252,11 +1266,277 @@ openssl s_client -connect domain:443 2&gt;&amp;1 | grep "depth="    # depth=0 + 
                         </div>
                     </div>
                 </div>
+
+                <!-- Schwedische Hilfe -->
+                <div class="lang-sv">
+                    <div class="help-section">
+                        <h2>Kom igång</h2>
+                        <div class="help-card">
+                            <h3>1. Anslut till Grocy</h3>
+                            <ol class="help-steps">
+                                <li>Välj <strong>Inställningar</strong> i sidomenyn.</li>
+                                <li>Ange <strong>Webbadress till Grocy</strong> (t.ex. <code class="help-code">https://grocy.example.com</code>).</li>
+                                <li>Ange din <strong>API-nyckel</strong>. Du hittar den i Grocy under Inställningar &gt; API-nycklar.</li>
+                                <li>Klicka på <strong>Testa anslutningen</strong>.</li>
+                                <li>Spara inställningarna.</li>
+                            </ol>
+                            <div class="help-note">
+                                <strong>SSL-certifikat</strong> – Om du får ett SSL-fel bör du åtgärda felet på Grocy-servern (se avsnittet HTTPS / SSL). Vid felsökning kan du tillfälligt avmarkera ”Verifiera SSL-certifikat”.
+                            </div>
+                        </div>
+                        <div class="help-card">
+                            <h3>2. Ställ in aviseringar</h3>
+                            <ol class="help-steps">
+                                <li>Öppna <strong>Inställningar</strong> och ange <strong>antal dagar före utgångsdatumet</strong> då du normalt vill ha en varning (t.ex. 5 dagar).</li>
+                                <li>Ange ett <strong>kontrollintervall</strong> (t.ex. var sjätte timme).</li>
+                                <li>Välj när du vill få aviseringar. Du kan få dem när en produkt snart går ut, när datumet har passerat eller när lagersaldot är under miniminivån.</li>
+                                <li>Ställ in minst en <strong>aviseringskanal</strong> (se nedan).</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="help-section">
+                        <h2>Aviseringskanaler</h2>
+                        <p>Gå till <strong>Kanaler</strong> och klicka på <strong>+ Lägg till kanal</strong>. Välj kanaltyp och fyll i fälten.</p>
+
+                        <div class="help-card">
+                            <h3>E-post (SMTP)</h3>
+                            <table class="help-table">
+                                <thead><tr><th>Fält</th><th>Exempel</th><th>Beskrivning</th></tr></thead>
+                                <tbody>
+                                    <tr><td>SMTP-server</td><td><code class="help-code">smtp.gmail.com</code></td><td>SMTP-serverns adress</td></tr>
+                                    <tr><td>SMTP-port</td><td><code class="help-code">587</code></td><td>Port (587 för STARTTLS, 465 för SSL)</td></tr>
+                                    <tr><td>Användarnamn</td><td><code class="help-code">user@gmail.com</code></td><td>Det namn du loggar in med</td></tr>
+                                    <tr><td>Lösenord</td><td></td><td>Lösenord eller applösenord</td></tr>
+                                    <tr><td>Avsändarens e-postadress</td><td><code class="help-code">user@gmail.com</code></td><td>Adress som meddelandena skickas från</td></tr>
+                                    <tr><td>Mottagarens e-postadress</td><td><code class="help-code">notify@example.com</code></td><td>Adress som meddelandena skickas till</td></tr>
+                                    <tr><td>Använd TLS</td><td>Ja</td><td>Aktivera STARTTLS</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="help-note">
+                                För <strong>Gmail</strong> behöver du ett särskilt <strong>applösenord</strong>. Skapa det i ditt Google-konto under Säkerhet &gt; Applösenord.
+                            </div>
+                        </div>
+
+                        <div class="help-card">
+                            <h3>Pushover</h3>
+                            <table class="help-table">
+                                <thead><tr><th>Fält</th><th>Beskrivning</th></tr></thead>
+                                <tbody>
+                                    <tr><td>API-token</td><td>Apptoken från pushover.net (under ”Your Applications”)</td></tr>
+                                    <tr><td>Användarnyckel</td><td>Användar- eller gruppnyckel som visas på Pushovers startsida</td></tr>
+                                    <tr><td>Prioritet</td><td>Från −2 (tyst) till 2 (nödläge). Standardvärdet är 0.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="help-card">
+                            <h3>Telegram</h3>
+                            <table class="help-table">
+                                <thead><tr><th>Fält</th><th>Beskrivning</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Bot-token</td><td>Hela strängen från BotFather, inklusive siffror och bokstäver</td></tr>
+                                    <tr><td>Chatt-id</td><td>Det nummer som identifierar chatten dit du vill skicka aviseringarna</td></tr>
+                                </tbody>
+                            </table>
+                            <h4>Så här gör du</h4>
+                            <ol class="help-steps">
+                                <li>Öppna Telegram och sök efter <strong>@BotFather</strong>.</li>
+                                <li>Skicka <code class="help-code">/newbot</code> och välj ett namn och ett användarnamn. Användarnamnet måste sluta med <code class="help-code">bot</code>.</li>
+                                <li>BotFather skickar en <strong>HTTP API-token</strong> som ser ut ungefär så här.<br><code class="help-code">1234567890:AABBccDDeeFFggHHiiJJkkLLmmNNooPPqq</code><br>Ange hela strängen i Grocylink, inklusive kolonet och texten på båda sidor om det.</li>
+                                <li>Öppna den nya botten i Telegram. Klicka på <strong>Start</strong> eller skicka ett meddelande.</li>
+                                <li>Byt ut &lt;YOUR_TOKEN&gt; mot din token och öppna adressen i webbläsaren.<br><code class="help-code">https://api.telegram.org/bot&lt;YOUR_TOKEN&gt;/getUpdates</code></li>
+                                <li>I JSON-svaret är <strong>chatt-id</strong> talet efter <code class="help-code">"id":</code> i objektet <code class="help-code">"chat"</code>.</li>
+                                <li>Ange chatt-id i Grocylink och klicka på <strong>Testa</strong>.</li>
+                            </ol>
+                            <div class="help-note">
+                                <strong>Är svaret tomt?</strong> Om <code class="help-code">getUpdates</code> ger ett tomt resultat (<code class="help-code">"result": []</code>) kan det bero på att du ännu inte har skickat något meddelande till botten. Skicka ett meddelande och försök sedan igen.
+                            </div>
+                            <div class="help-note">
+                                <strong>Grupper</strong> – Om du vill skicka meddelanden till en Telegram-grupp lägger du till botten i gruppen, skickar ett meddelande där och använder sedan <code class="help-code">getUpdates</code>. Grupp-id är negativa tal (t.ex. <code class="help-code">-100123456789</code>).
+                            </div>
+                        </div>
+
+                        <div class="help-card">
+                            <h3>Slack</h3>
+                            <table class="help-table">
+                                <thead><tr><th>Fält</th><th>Beskrivning</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Webbadress för webbhook</td><td>Adressen för inkommande webbhookar i Slack-appens inställningar</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="help-note">
+                                Skapa en webbhook via Slack App &gt; Incoming Webhooks &gt; Add New Webhook to Workspace.
+                            </div>
+                        </div>
+
+                        <div class="help-card">
+                            <h3>Discord</h3>
+                            <table class="help-table">
+                                <thead><tr><th>Fält</th><th>Beskrivning</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Webbadress för webbhook</td><td>Adressen till Discord-kanalens webbhook</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="help-note">
+                                Skapa en webbhook via Channel Settings &gt; Integrations &gt; Webhooks &gt; New Webhook.
+                            </div>
+                        </div>
+
+                        <div class="help-card">
+                            <h3>Gotify</h3>
+                            <table class="help-table">
+                                <thead><tr><th>Fält</th><th>Beskrivning</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Serveradress</td><td>Adressen till Gotify-servern (t.ex. <code class="help-code">https://gotify.example.com</code>)</td></tr>
+                                    <tr><td>Apptoken</td><td>Apptoken från Gotify (skapas under Apps)</td></tr>
+                                    <tr><td>Prioritet</td><td>Ange ett tal. Standardvärdet är 5.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="help-section">
+                        <h2>Produkter</h2>
+                        <div class="help-card">
+                            <p>Under <strong>Produkter</strong> kan du göra egna inställningar för varje produkt i Grocy, även för produkter som är slut i lager.</p>
+                            <h4>Dagar i förväg</h4>
+                            <ul>
+                                <li><strong>Tomt fält</strong> – använd standardvärdet i inställningarna (t.ex. 5 dagar).</li>
+                                <li><strong>1 eller mer</strong> – ange hur många dagar i förväg du vill få en varning (t.ex. 2 dagar för mjölk).</li>
+                                <li><strong>0</strong> – stäng av aviseringarna för produkten.</li>
+                            </ul>
+                            <h4>Upprepning</h4>
+                            <ul>
+                                <li><strong>Tomt fält</strong> – använd gränsen i de allmänna inställningarna.</li>
+                                <li><strong>1 eller mer</strong> – ange hur många aviseringar du vill få som mest per varningstyp.</li>
+                                <li><strong>0</strong> – få en avisering vid varje kontroll utan övre gräns.</li>
+                            </ul>
+                            <p><strong>Prioritet</strong> – Om du anger ett värde för upprepning kontrolleras produkten även om kategori- och platsfiltren normalt skulle utesluta den.</p>
+                            <p>Klicka på <strong>Återställ</strong> för att ta bort alla inställningar för just den produkten.</p>
+                        </div>
+                    </div>
+
+                    <div class="help-section">
+                        <h2>Synkronisering med CalDAV</h2>
+                        <div class="help-card">
+                            <p>Grocylink synkroniserar uppgifter och sysslor i båda riktningarna mellan Grocy och en CalDAV-server. Varje uppgift och syssla får en egen <strong>VTODO-post</strong> i kalendern.</p>
+                            <h4>Så här gör du</h4>
+                            <ol class="help-steps">
+                                <li>Välj <strong>CalDAV</strong> i sidomenyn.</li>
+                                <li>Ange <strong>CalDAV-serverns webbadress</strong>, <strong>användarnamn</strong> och <strong>lösenord</strong>.</li>
+                                <li>Klicka på <strong>Testa anslutningen</strong>.</li>
+                                <li>Klicka på <strong>Hämta</strong> och välj den kalender du vill använda.</li>
+                                <li>Ange ett <strong>synkroniseringsintervall</strong> (standardvärdet är 30 minuter).</li>
+                                <li>Markera <strong>Synkronisera automatiskt</strong>.</li>
+                                <li>Klicka på <strong>Spara CalDAV-inställningar</strong>.</li>
+                            </ol>
+                            <h4>Kompatibla CalDAV-servrar</h4>
+                            <table class="help-table">
+                                <thead><tr><th>Server</th><th>Webbadressens format</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Nextcloud</td><td><code class="help-code">https://server.example.com/remote.php/dav</code></td></tr>
+                                    <tr><td>Radicale</td><td><code class="help-code">https://server.example.com/radicale/</code></td></tr>
+                                    <tr><td>Baikal</td><td><code class="help-code">https://server.example.com/baikal/html/dav.php</code></td></tr>
+                                    <tr><td>iCloud</td><td><code class="help-code">https://caldav.icloud.com</code></td></tr>
+                                </tbody>
+                            </table>
+                            <h4>Så fungerar synkroniseringen</h4>
+                            <ul>
+                                <li><strong>Grocy &rarr; CalDAV</strong> – Uppgifter och sysslor skapas som VTODO-poster. Slutförda uppgifter får statusen COMPLETED.</li>
+                                <li><strong>CalDAV &rarr; Grocy</strong> – När du markerar en VTODO-post som slutförd i CalDAV-klienten markeras uppgiften som slutförd även i Grocy och tvärtom.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="help-section">
+                        <h2>HTTPS / SSL</h2>
+                        <div class="help-card">
+                            <h4>Certifikatkedja för SSL</h4>
+                            <p>Om du använder ett eget certifikat (t.ex. från Let’s Encrypt) måste du ange <strong>hela certifikatkedjan</strong> (fullchain). Om du bara anger servercertifikatet kan klienterna inte verifiera anslutningen.</p>
+                            <p>I filen <code class="help-code">fullchain.pem</code> följs servercertifikatet av det mellanliggande certifikatet. I det här exemplet är det E7.</p>
+                            <pre class="help-code-block">cat cert.pem &gt; fullchain.pem
+curl -s https://letsencrypt.org/certs/2024/e7.pem &gt;&gt; fullchain.pem</pre>
+                            <p>Kontrollera att certifikatkedjan är korrekt.</p>
+                            <pre class="help-code-block">grep -c "BEGIN CERTIFICATE" fullchain.pem  # bör visa 2
+openssl s_client -connect domain:443 2&gt;&amp;1 | grep "depth="    # depth=0 + depth=1</pre>
+                        </div>
+                        <div class="help-card">
+                            <h4>Verifiering av SSL-certifikat vid anslutning till Grocy</h4>
+                            <p>Som standard verifierar Grocylink Grocy-serverns SSL-certifikat. Om du får problem kan du tillfälligt stänga av verifieringen under <strong>Inställningar</strong>.</p>
+                            <div class="help-warning">
+                                Stäng bara av verifieringen tillfälligt. Åtgärda helst SSL-felet på Grocy-servern.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="help-section">
+                        <h2>Felsökning</h2>
+                        <div class="help-card">
+                            <h4>Anslutningstestet misslyckas</h4>
+                            <ul>
+                                <li>Stämmer webbadressen till Grocy? Börjar den med <code class="help-code">https://</code>?</li>
+                                <li>Är API-nyckeln giltig? Kontrollera den i Grocy.</li>
+                                <li>Går det att nå Grocy från servern?</li>
+                                <li>Skickar Grocy-servern hela certifikatkedjan?</li>
+                            </ul>
+                        </div>
+                        <div class="help-card">
+                            <h4>Aviseringarna kommer inte fram</h4>
+                            <ul>
+                                <li>Testa kanalen med knappen ”Testa”.</li>
+                                <li>Gå till sidan ”Logg” för att se mer information om eventuella fel.</li>
+                                <li>Om du använder e-post kan du prova ett särskilt applösenord.</li>
+                                <li>Om du använder Telegram ska chatt-id vara ett tal.</li>
+                                <li>Om containern inte kan slå upp värdnamn anger du DNS-inställningarna under <code class="help-code">dns:</code> i compose.yaml.</li>
+                            </ul>
+                        </div>
+                        <div class="help-card">
+                            <h4>Data saknas efter en ny driftsättning</h4>
+                            <ul>
+                                <li>Kontrollera att Docker-volymerna är korrekt monterade.</li>
+                                <li>Använd aldrig <code class="help-code">docker compose down -v</code>. Kommandot tar bort volymerna!</li>
+                                <li>Om krypteringsnyckeln har gått förlorad behöver du ange alla inloggningsuppgifter på nytt.</li>
+                                <li>Säkerhetskopiera databasen och krypteringsnyckeln regelbundet.</li>
+                            </ul>
+                        </div>
+                        <div class="help-card">
+                            <h4>Synkroniseringen med CalDAV fungerar inte</h4>
+                            <ul>
+                                <li>Testa anslutningen på sidan CalDAV.</li>
+                                <li>Kontrollera att webbadressen innehåller hela DAV-sökvägen (t.ex. <code class="help-code">/remote.php/dav</code> för Nextcloud).</li>
+                                <li>Välj en kalender och spara inställningarna.</li>
+                                <li>Om du använder Nextcloud kan du prova med ett applösenord.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="help-section">
+                        <h2>Rapportera fel och föreslå funktioner</h2>
+                        <div class="help-card">
+                            <p>Har du hittat ett fel eller har du en idé till en ny funktion? Skapa ett ärende på GitHub.</p>
+                            <div class="feedback-buttons">
+                                <a href="https://github.com/c42u/grocylink/issues/new?labels=bug&template=bug_report.md" target="_blank" rel="noopener" class="btn btn-danger feedback-btn">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                    Rapportera fel
+                                </a>
+                                <a href="https://github.com/c42u/grocylink/issues/new?labels=enhancement&template=feature_request.md" target="_blank" rel="noopener" class="btn btn-primary feedback-btn">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                                    Föreslå en funktion
+                                </a>
+                                <a href="https://github.com/c42u/grocylink/issues" target="_blank" rel="noopener" class="btn btn-secondary feedback-btn">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                                    Visa alla ärenden
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <footer class="app-footer">
                 <div class="footer-left">
-                    <a href="https://github.com/c42u" target="_blank" rel="noopener" title="c42u auf GitHub">
+                    <a href="https://github.com/c42u" target="_blank" rel="noopener" data-i18n="nav.github" data-i18n-attr="title" title="c42u auf GitHub">
                         <img src="/static/logo-c42u.png" alt="c42u" class="footer-logo">
                     </a>
                 </div>
@@ -1264,10 +1544,12 @@ openssl s_client -connect domain:443 2&gt;&amp;1 | grep "depth="    # depth=0 + 
                     <span>&copy; 2026 c42u &middot; GPLv3 &middot; Version {{ version }}</span>
                     <span class="footer-disclaimer lang-de">KI-gestuetzt entwickelt &middot; Nutzung auf eigene Gefahr</span>
                     <span class="footer-disclaimer lang-en">AI-assisted development &middot; Use at your own risk</span>
+                    <span class="footer-disclaimer lang-sv">Utvecklat med hjälp av AI &middot; Används på egen risk</span>
                     <a href="https://github.com/c42u/grocylink/issues" target="_blank" rel="noopener" class="footer-feedback-link">
                         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:3px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                         <span class="lang-de">Bugs &amp; Feature Requests</span>
                         <span class="lang-en">Bugs &amp; Feature Requests</span>
+                        <span class="lang-sv">Rapportera fel och föreslå funktioner</span>
                     </a>
                 </div>
             </footer>

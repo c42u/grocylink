@@ -25,26 +25,24 @@ HTML = os.path.join(CODE, 'templates', 'index.html')
 
 
 def _bloecke():
-    """Die Schluessel je Sprache -- getrennt am Beginn des en-Abschnitts."""
+    """Alle Schluessel je Sprachblock, inklusive moeglicher Duplikate."""
     text = open(I18N, encoding='utf-8').read()
-    grenze = text.index('  en: {')
-    muster = r"^\s*'([a-z0-9_.]+)':"
-    de = set(re.findall(muster, text[:grenze], re.M))
-    en = set(re.findall(muster, text[grenze:], re.M))
-    return de, en
+    teile = re.findall(r"^  ([a-z]+): \{(.*?)^  \}", text, re.M | re.S)
+    return {name: re.findall(r"^\s*'([a-z0-9_.]+)':", teil, re.M)
+            for name, teil in teile}
 
 
-def test_beide_sprachen_haben_dieselben_schluessel():
-    de, en = _bloecke()
+def test_alle_sprachen_haben_dieselben_schluessel():
+    bloecke = _bloecke()
+    assert {'de', 'en', 'sv'} <= bloecke.keys()
+    de = set(bloecke['de'])
     assert de, "im deutschen Block wurde kein Schluessel gefunden"
-    assert de == en, (
-        "Unterschied zwischen den Sprachen -- nur de: %s | nur en: %s"
-        % (sorted(de - en), sorted(en - de)))
+    for name, schluessel in bloecke.items():
+        assert de == set(schluessel), name
 
 
 def test_verwendete_schluessel_sind_angelegt():
-    de, en = _bloecke()
-    vorhanden = de & en
+    vorhanden = set.intersection(*(set(keys) for keys in _bloecke().values()))
 
     verwendet = set()
     html = open(HTML, encoding='utf-8').read()
@@ -54,15 +52,12 @@ def test_verwendete_schluessel_sind_angelegt():
 
     fehlend = sorted(verwendet - vorhanden)
     assert not fehlend, (
-        "diese Schluessel werden verwendet, stehen aber nicht in beiden "
+        "diese Schluessel werden verwendet, stehen aber nicht in allen "
         "Sprachen: %s" % fehlend)
 
 
 def test_keine_doppelten_schluessel_je_sprache():
     """Ein zweites Vorkommen ueberschreibt das erste stillschweigend."""
-    text = open(I18N, encoding='utf-8').read()
-    grenze = text.index('  en: {')
-    for name, teil in (('de', text[:grenze]), ('en', text[grenze:])):
-        gefunden = re.findall(r"^\s*'([a-z0-9_.]+)':", teil, re.M)
+    for name, gefunden in _bloecke().items():
         doppelt = sorted({k for k in gefunden if gefunden.count(k) > 1})
         assert not doppelt, "%s enthaelt Schluessel doppelt: %s" % (name, doppelt)
